@@ -29,7 +29,7 @@ java {
 }
 
 group = "xyz.thejacedev"
-version = "0.2.2"
+version = "0.2.3"
 
 tasks.named<com.github.jengelman.gradle.plugins.shadow.tasks.ShadowJar>("shadowJar") {
 	// Relocate embedded dependencies to avoid classpath conflicts for consumers

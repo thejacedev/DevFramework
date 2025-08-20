@@ -189,8 +189,40 @@ public class DevFrameworkCommandManager {
             @SuppressWarnings("unchecked")
             java.util.Map<String, Command> knownCommands = (java.util.Map<String, Command>) knownCommandsField.get(commandMap);
             
-            knownCommands.remove(pluginName);
-            knownCommands.remove(pluginName + ":reload");
+            // Build a set of keys to remove: plugin root, reload, all registered commands and their aliases
+            java.util.Set<String> keysToRemove = new java.util.HashSet<>();
+            
+            // Root plugin command (reload wrapper)
+            keysToRemove.add(pluginName);
+            keysToRemove.add(pluginName + ":reload");
+            
+            // Annotation-based commands: main names and aliases (both plain and namespaced)
+            java.util.Set<CommandInfo> uniqueInfos = new java.util.HashSet<>(annotationRegistry.getCommands().values());
+            for (CommandInfo info : uniqueInfos) {
+                String base = info.getName().toLowerCase();
+                keysToRemove.add(base);
+                keysToRemove.add(pluginName + ":" + base);
+                
+                String[] aliases = info.getAliases();
+                if (aliases != null) {
+                    for (String alias : aliases) {
+                        if (alias == null || alias.isEmpty()) continue;
+                        String a = alias.toLowerCase();
+                        keysToRemove.add(a);
+                        keysToRemove.add(pluginName + ":" + a);
+                    }
+                }
+            }
+            
+            // Remove collected keys if present
+            int removed = 0;
+            for (String key : keysToRemove) {
+                if (knownCommands.remove(key) != null) {
+                    removed++;
+                }
+            }
+            
+            plugin.getLogger().info("Unregistered " + removed + " command mappings for " + plugin.getName());
             
         } catch (Exception e) {
             plugin.getLogger().log(Level.WARNING, "Failed to unregister reload command", e);
