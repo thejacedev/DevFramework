@@ -1,0 +1,53 @@
+# Java
+*.class
+
+# Build outputs
+build/
+**/build/
+**/out/
+
+test-results/
+reports/
+coverage/
+*.exec
+
+# JARs and artifacts
+*.jar
+*.war
+*.ear
+# Keep Gradle wrapper JAR tracked
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+
+# Gradle
+.gradle/
+
+# IDEs
+# IntelliJ IDEA
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Eclipse
+.project
+.classpath
+.settings/
+.gradle/
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+logs/
+hs_err_pid*
+replay_pid*
+
+# OS-specific
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local environment/config
+.env
